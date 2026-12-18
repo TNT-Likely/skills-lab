@@ -2,7 +2,10 @@
 
 A small public collection of Agent Skills that can be added, tested, and shared over time. Each skill lives under `skills/<name>/`; Chinese is the default language and English documentation is provided here.
 
-The current skill is [`portal-dashboard`](skills/portal-dashboard/SKILL.md): a "Clash-panel-inspired" docs-first portal visual system (warm gray background, near-white cards, iOS blue, large-radius pills, tabular numerals) for local knowledge-base / script portal home pages. It ships with a self-contained [`assets/starter.html`](skills/portal-dashboard/assets/starter.html) starter template (zero dependencies, opens directly from `file://`) and [`references/measurements.md`](skills/portal-dashboard/references/measurements.md) sampling records.
+Current skills:
+
+- [`portal-dashboard`](skills/portal-dashboard/SKILL.md): a "Clash-panel-inspired" docs-first portal visual system (warm gray background, near-white cards, iOS blue, large-radius pills, tabular numerals) for local knowledge-base / script portal home pages. It ships with a self-contained [`assets/starter.html`](skills/portal-dashboard/assets/starter.html) starter template (zero dependencies, opens directly from `file://`) and [`references/measurements.md`](skills/portal-dashboard/references/measurements.md) sampling records.
+- [`pr-evidence`](skills/pr-evidence/SKILL.md): a reusable Pull Request delivery workflow across repositories — probes repo baseline & gates, uploads screenshots/recordings via a temporary orphan worktree (`pr-assets/<slug>`) without polluting code diffs or triggering git hooks, writes baseline net-change descriptions with real verification evidence, runs hygiene checks ([`scripts/check-pr-hygiene.py`](skills/pr-evidence/scripts/check-pr-hygiene.py)), and optionally watches CI for squash-merge cleanup.
 
 ## Reference examples (Archify)
 
@@ -53,8 +56,8 @@ Updates are managed by Claude Code's `/plugin`; Claude Code users do not need `n
 ```bash
 git clone https://github.com/tnt-likely/skills-lab.git
 cd skills-lab
-./scripts/install.sh                   # all skills -> ~/.agents/skills + ~/.claude/skills
-./scripts/install.sh portal-dashboard  # one skill
+./scripts/install.sh                   # all skills -> ~/.agents / ~/.claude / ~/.codex / ~/.gemini/config
+./scripts/install.sh pr-evidence       # one skill
 ./scripts/install.sh --copy            # independent copies
 ```
 
@@ -73,12 +76,19 @@ skills-lab/
 ├── .claude-plugin/
 │   └── marketplace.json
 ├── skills/
-│   └── portal-dashboard/
+│   ├── portal-dashboard/
+│   │   ├── SKILL.md
+│   │   ├── assets/
+│   │   │   └── starter.html
+│   │   └── references/
+│   │       └── measurements.md
+│   └── pr-evidence/
 │       ├── SKILL.md
-│       ├── assets/
-│       │   └── starter.html
-│       └── references/
-│           └── measurements.md
+│       ├── references/
+│       │   └── pr-body-template.md
+│       └── scripts/
+│           ├── check-pr-hygiene.py
+│           └── upload-pr-assets.sh
 ├── examples/
 │   ├── demo.gif
 │   ├── mfg-procurement-to-assembly.html

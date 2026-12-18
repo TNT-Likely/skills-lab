@@ -23,7 +23,8 @@ usage() {
 skills-lab 更新后无需重新安装，新开 Agent 会话即可生效。
 
 选项:
-  --target DIR   安装到指定目录，可重复；默认 ~/.agents/skills 与 ~/.claude/skills
+  --target DIR   安装到指定目录，可重复；默认覆盖 ~/.agents/skills、~/.claude/skills、
+                 ~/.codex/skills 与 ~/.gemini/config/skills
   --copy         复制而不是软链（复制后需重新运行才能同步更新）
   --force        覆盖已存在的同名目录或指向别处的软链
   --list         列出仓库中的技能
@@ -106,7 +107,12 @@ else
 fi
 
 if [ ${#TARGETS[@]} -eq 0 ]; then
-  TARGETS=("$HOME/.agents/skills" "$HOME/.claude/skills")
+  TARGETS=(
+    "$HOME/.agents/skills"
+    "$HOME/.claude/skills"
+    "$HOME/.codex/skills"
+    "$HOME/.gemini/config/skills"
+  )
 fi
 
 failed=0
@@ -116,6 +122,20 @@ for target in "${TARGETS[@]}"; do
   esac
   mkdir -p "$target"
   printf '→ %s\n' "$target"
+
+  # 清理本仓库旧技能移除后留下的悬空软链
+  for entry in "$target"/*; do
+    [ -L "$entry" ] || continue
+    if [ ! -e "$entry" ]; then
+      old_link=$(readlink "$entry" || true)
+      case "$old_link" in
+        "$ROOT/skills/"*)
+          rm -f "$entry"
+          printf '  - 已清理失效软链 %s\n' "$(basename "$entry")"
+          ;;
+      esac
+    fi
+  done
 
   for name in "${SKILLS[@]}"; do
     src="$ROOT/skills/$name"

@@ -2,7 +2,10 @@
 
 一个可以持续收集、验证和分享 Agent Skills 的小仓库。每个 Skill 都放在 `skills/<name>/` 下，默认中文，英文说明放在对应的 `README.en.md` 或仓库级英文文档中。
 
-当前 Skill 是 [`portal-dashboard`](skills/portal-dashboard/SKILL.md)：一套「Clash 面板风」的文档优先门户视觉系统（暖灰底、近白卡片、iOS 蓝、大圆角胶囊、tabular 数字），用于本地知识库 / 脚本门户首页。附带 [`assets/starter.html`](skills/portal-dashboard/assets/starter.html) 自包含起步模板（零依赖、file:// 直开）与 [`references/measurements.md`](skills/portal-dashboard/references/measurements.md) 采样记录。
+当前收录的 Skills：
+
+- [`portal-dashboard`](skills/portal-dashboard/SKILL.md)：一套「Clash 面板风」的文档优先门户视觉系统（暖灰底、近白卡片、iOS 蓝、大圆角胶囊、tabular 数字），用于本地知识库 / 脚本门户首页。附带 [`assets/starter.html`](skills/portal-dashboard/assets/starter.html) 自包含起步模板（零依赖、file:// 直开）与 [`references/measurements.md`](skills/portal-dashboard/references/measurements.md) 采样记录。
+- [`pr-evidence`](skills/pr-evidence/SKILL.md)：跨项目通用的 Pull Request 交付工作流——自动探测仓库基线与门禁、通过临时孤立 worktree（`pr-assets/<slug>`）零污染上传实测截图/录屏、按基线净变更组织证据正文、跑脱敏/路径/标题自检（[`scripts/check-pr-hygiene.py`](skills/pr-evidence/scripts/check-pr-hygiene.py)），并按需盯完 CI 自动 Squash merge。
 
 ## 参考示例（Archify）
 
@@ -53,8 +56,8 @@ npx skills update -g
 ```bash
 git clone https://github.com/tnt-likely/skills-lab.git
 cd skills-lab
-./scripts/install.sh                   # 全部技能 → ~/.agents/skills + ~/.claude/skills
-./scripts/install.sh portal-dashboard  # 只装一个
+./scripts/install.sh                   # 全部技能 → ~/.agents / ~/.claude / ~/.codex / ~/.gemini/config
+./scripts/install.sh pr-evidence       # 只装一个
 ./scripts/install.sh --copy            # 需要独立副本时
 ```
 
@@ -73,12 +76,19 @@ skills-lab/
 ├── .claude-plugin/
 │   └── marketplace.json
 ├── skills/
-│   └── portal-dashboard/
+│   ├── portal-dashboard/
+│   │   ├── SKILL.md
+│   │   ├── assets/
+│   │   │   └── starter.html
+│   │   └── references/
+│   │       └── measurements.md
+│   └── pr-evidence/
 │       ├── SKILL.md
-│       ├── assets/
-│       │   └── starter.html
-│       └── references/
-│           └── measurements.md
+│       ├── references/
+│       │   └── pr-body-template.md
+│       └── scripts/
+│           ├── check-pr-hygiene.py
+│           └── upload-pr-assets.sh
 ├── examples/
 │   ├── demo.gif
 │   ├── mfg-procurement-to-assembly.html

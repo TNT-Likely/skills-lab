@@ -11,6 +11,10 @@ required = [
     ROOT / "README.en.md",
     ROOT / ".claude-plugin/marketplace.json",
     ROOT / "skills/portal-dashboard/SKILL.md",
+    ROOT / "skills/pr-evidence/SKILL.md",
+    ROOT / "skills/pr-evidence/scripts/upload-pr-assets.sh",
+    ROOT / "skills/pr-evidence/scripts/check-pr-hygiene.py",
+    ROOT / "skills/pr-evidence/references/pr-body-template.md",
     ROOT / "examples/demo.gif",
     ROOT / "examples/mfg-procurement-to-assembly.html",
     ROOT / "examples/mfg-vcu-after-sales-replacement.html",
@@ -23,21 +27,31 @@ missing = [str(p.relative_to(ROOT)) for p in required if not p.exists()]
 if missing:
     raise SystemExit(f"missing required files: {', '.join(missing)}")
 
-skill = ROOT / "skills/portal-dashboard/SKILL.md"
-text = skill.read_text(encoding="utf-8")
-if not re.search(r"^name: portal-dashboard$", text, re.M):
-    raise SystemExit(f"invalid skill name: {skill}")
-if not re.search(r"^description: Use when .+", text, re.M):
-    raise SystemExit(f"invalid skill description: {skill}")
+EXPECTED_SKILLS = ("portal-dashboard", "pr-evidence")
+for skill_name in EXPECTED_SKILLS:
+    skill = ROOT / f"skills/{skill_name}/SKILL.md"
+    text = skill.read_text(encoding="utf-8")
+    if not re.search(rf"^name: {re.escape(skill_name)}$", text, re.M):
+        raise SystemExit(f"invalid skill name: {skill}")
+    if not re.search(r"^description: Use when .+", text, re.M):
+        raise SystemExit(f"invalid skill description: {skill}")
 
 marketplace = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))
 plugins = {p.get("name"): p for p in marketplace.get("plugins", [])}
-for name in ("portal-dashboard",):
+for name in EXPECTED_SKILLS:
     if name not in plugins:
         raise SystemExit(f"marketplace missing plugin: {name}")
     for rel in plugins[name].get("skills", []):
         if not (ROOT / rel / "SKILL.md").exists():
             raise SystemExit(f"marketplace skill path missing: {rel}")
+
+for sf in (ROOT / "skills").rglob("*"):
+    if not sf.is_file() or sf.suffix in {".png", ".gif", ".mp4", ".jpg", ".webp"}:
+        continue
+    stext = sf.read_text(encoding="utf-8")
+    for forbidden in ("bytedance.larkoffice.com", "feishu.cn", "/Users/zcj/", "/Users/sunxiao/", "TL4Ebo3q"):
+        if forbidden in stext:
+            raise SystemExit(f"private material found in {sf.relative_to(ROOT)}: {forbidden}")
 
 html = (ROOT / "examples/mfg-procurement-to-assembly.html").read_text(encoding="utf-8")
 if "<!-        <g id=\"node-demand\"" in html:
