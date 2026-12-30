@@ -6,6 +6,7 @@ Current skills:
 
 - [`portal-dashboard`](skills/portal-dashboard/SKILL.md): a "Clash-panel-inspired" docs-first portal visual system (warm gray background, near-white cards, iOS blue, large-radius pills, tabular numerals) for local knowledge-base / script portal home pages. It ships with a self-contained [`assets/starter.html`](skills/portal-dashboard/assets/starter.html) starter template (zero dependencies, opens directly from `file://`) and [`references/measurements.md`](skills/portal-dashboard/references/measurements.md) sampling records.
 - [`pr-evidence`](skills/pr-evidence/SKILL.md): a reusable Pull Request delivery workflow across repositories — probes repo baseline & gates, uploads screenshots/recordings via a temporary orphan worktree (`pr-assets/<slug>`) without polluting code diffs or triggering git hooks, writes baseline net-change descriptions with real verification evidence, runs hygiene checks ([`scripts/check-pr-hygiene.py`](skills/pr-evidence/scripts/check-pr-hygiene.py)), and optionally watches CI for squash-merge cleanup.
+- [`pr-review`](skills/pr-review/SKILL.md): a repo-adaptive Pull Request review and merge orchestration workflow — inspects net/incremental diffs, conflict matrices, and untouched-file blast-radius references without touching local working trees ([`scripts/collect-pr-context.py`](skills/pr-review/scripts/collect-pr-context.py)), dynamically mounts 6 pluggable domain lenses, auto-synthesizes and incrementally evolves charter-hash-cached Two-Zone review profiles under `~/.config/pr-review/profiles/` ([`scripts/update-review-profile.py`](skills/pr-review/scripts/update-review-profile.py)), and enforces secret/path redaction plus diff-hunk line legality before posting GitHub reviews ([`scripts/check-review-hygiene.py`](skills/pr-review/scripts/check-review-hygiene.py)).
 
 ## Reference examples (Archify)
 
@@ -82,13 +83,23 @@ skills-lab/
 │   │   │   └── starter.html
 │   │   └── references/
 │   │       └── measurements.md
-│   └── pr-evidence/
+│   ├── pr-evidence/
+│   │   ├── SKILL.md
+│   │   ├── references/
+│   │   │   └── pr-body-template.md
+│   │   └── scripts/
+│   │       ├── check-pr-hygiene.py
+│   │       └── upload-pr-assets.sh
+│   └── pr-review/
 │       ├── SKILL.md
 │       ├── references/
-│       │   └── pr-body-template.md
+│       │   ├── comment-templates.md
+│       │   ├── domain-lenses.md
+│       │   └── universal-framework.md
 │       └── scripts/
-│           ├── check-pr-hygiene.py
-│           └── upload-pr-assets.sh
+│           ├── check-review-hygiene.py
+│           ├── collect-pr-context.py
+│           └── update-review-profile.py
 ├── examples/
 │   ├── demo.gif
 │   ├── mfg-procurement-to-assembly.html

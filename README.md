@@ -6,6 +6,7 @@
 
 - [`portal-dashboard`](skills/portal-dashboard/SKILL.md)：一套「Clash 面板风」的文档优先门户视觉系统（暖灰底、近白卡片、iOS 蓝、大圆角胶囊、tabular 数字），用于本地知识库 / 脚本门户首页。附带 [`assets/starter.html`](skills/portal-dashboard/assets/starter.html) 自包含起步模板（零依赖、file:// 直开）与 [`references/measurements.md`](skills/portal-dashboard/references/measurements.md) 采样记录。
 - [`pr-evidence`](skills/pr-evidence/SKILL.md)：跨项目通用的 Pull Request 交付工作流——自动探测仓库基线与门禁、通过临时孤立 worktree（`pr-assets/<slug>`）零污染上传实测截图/录屏、按基线净变更组织证据正文、跑脱敏/路径/标题自检（[`scripts/check-pr-hygiene.py`](skills/pr-evidence/scripts/check-pr-hygiene.py)），并按需盯完 CI 自动 Squash merge。
+- [`pr-review`](skills/pr-review/SKILL.md)：跨项目自适应的 Pull Request 深度评审与合并编排工作流——零工作区污染提取净变更与冲突矩阵、反向扫描删改配置在未改动文件中的残留断层（[`scripts/collect-pr-context.py`](skills/pr-review/scripts/collect-pr-context.py)）、按技术栈动态挂载 6 大领域透镜、通过宪章指纹缓存自动合成与增量演进 `~/.config/pr-review/profiles/` 双区项目评审档案（[`scripts/update-review-profile.py`](skills/pr-review/scripts/update-review-profile.py)），并在发送评论前执行脱敏与 Diff 行号合法性硬校验（[`scripts/check-review-hygiene.py`](skills/pr-review/scripts/check-review-hygiene.py)）。
 
 ## 参考示例（Archify）
 
@@ -82,13 +83,23 @@ skills-lab/
 │   │   │   └── starter.html
 │   │   └── references/
 │   │       └── measurements.md
-│   └── pr-evidence/
+│   ├── pr-evidence/
+│   │   ├── SKILL.md
+│   │   ├── references/
+│   │   │   └── pr-body-template.md
+│   │   └── scripts/
+│   │       ├── check-pr-hygiene.py
+│   │       └── upload-pr-assets.sh
+│   └── pr-review/
 │       ├── SKILL.md
 │       ├── references/
-│       │   └── pr-body-template.md
+│       │   ├── comment-templates.md
+│       │   ├── domain-lenses.md
+│       │   └── universal-framework.md
 │       └── scripts/
-│           ├── check-pr-hygiene.py
-│           └── upload-pr-assets.sh
+│           ├── check-review-hygiene.py
+│           ├── collect-pr-context.py
+│           └── update-review-profile.py
 ├── examples/
 │   ├── demo.gif
 │   ├── mfg-procurement-to-assembly.html

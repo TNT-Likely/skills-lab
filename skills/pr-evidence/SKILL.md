@@ -1,6 +1,6 @@
 ---
 name: pr-evidence
-description: Use when creating, updating, reviewing, or merging a GitHub Pull Request that requires real verification evidence, inline screenshots/recordings, baseline net-change descriptions, hygiene checks, and squash-merge cleanup across any repository.
+description: Use when creating, updating, or delivering a GitHub Pull Request that requires real verification evidence, inline screenshots/recordings, baseline net-change descriptions, hygiene checks, and post-CI squash-merge cleanup across any repository.
 ---
 
 # PR Evidence（带真实证据与零污染截图的 PR 交付工作流）

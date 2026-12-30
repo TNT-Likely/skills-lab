@@ -15,6 +15,13 @@ required = [
     ROOT / "skills/pr-evidence/scripts/upload-pr-assets.sh",
     ROOT / "skills/pr-evidence/scripts/check-pr-hygiene.py",
     ROOT / "skills/pr-evidence/references/pr-body-template.md",
+    ROOT / "skills/pr-review/SKILL.md",
+    ROOT / "skills/pr-review/scripts/collect-pr-context.py",
+    ROOT / "skills/pr-review/scripts/check-review-hygiene.py",
+    ROOT / "skills/pr-review/scripts/update-review-profile.py",
+    ROOT / "skills/pr-review/references/universal-framework.md",
+    ROOT / "skills/pr-review/references/domain-lenses.md",
+    ROOT / "skills/pr-review/references/comment-templates.md",
     ROOT / "examples/demo.gif",
     ROOT / "examples/mfg-procurement-to-assembly.html",
     ROOT / "examples/mfg-vcu-after-sales-replacement.html",
@@ -27,7 +34,7 @@ missing = [str(p.relative_to(ROOT)) for p in required if not p.exists()]
 if missing:
     raise SystemExit(f"missing required files: {', '.join(missing)}")
 
-EXPECTED_SKILLS = ("portal-dashboard", "pr-evidence")
+EXPECTED_SKILLS = ("portal-dashboard", "pr-evidence", "pr-review")
 for skill_name in EXPECTED_SKILLS:
     skill = ROOT / f"skills/{skill_name}/SKILL.md"
     text = skill.read_text(encoding="utf-8")

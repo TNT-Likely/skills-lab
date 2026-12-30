@@ -4,8 +4,8 @@
     "name": "TNT-Likely"
   },
   "metadata": {
-    "description": "Personal Agent Skills: portal-dashboard, pr-evidence",
-    "version": "1.2.0"
+    "description": "Personal Agent Skills: portal-dashboard, pr-evidence, pr-review",
+    "version": "1.3.0"
   },
   "plugins": [
     {
@@ -24,6 +24,15 @@
       "strict": false,
       "skills": [
         "./skills/pr-evidence"
+      ]
+    },
+    {
+      "name": "pr-review",
+      "description": "Repo-adaptive Pull Request review and merge orchestration workflow with zero-pollution blast-radius scanning, pluggable domain lenses, charter-hash cached Two-Zone review profiles, and diff-hunk hygiene gates.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/pr-review"
       ]
     }
   ]
