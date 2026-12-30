@@ -480,6 +480,11 @@ def check_merge_tree(repo: Path, left: str, right: str) -> dict[str, Any]:
     }
 
 
+def path_exists_in_tree(repo: Path, rev: str, clean_path: str) -> bool:
+    proc = run_git(repo, ["ls-tree", rev, "--", clean_path], check=False)
+    return proc.returncode == 0 and bool(proc.stdout.strip())
+
+
 def check_profile_staleness(repo: Path, ref_revs: list[str], profile_text: str) -> list[str]:
     stale: list[str] = []
     seen: set[str] = set()
@@ -494,19 +499,13 @@ def check_profile_staleness(repo: Path, ref_revs: list[str], profile_text: str) 
             continue
         seen.add(clean)
         top_dir = clean.split("/", 1)[0]
-        if "/" in clean and "." not in clean.split("/")[-1]:
-            if not any(
-                run_git(repo, ["cat-file", "-e", f"{rev}:{top_dir}"], check=False).returncode == 0
-                for rev in active_revs
-            ):
+        if "/" in clean:
+            if not any(path_exists_in_tree(repo, rev, top_dir) for rev in active_revs):
                 continue
-        elif "/" not in clean:
-            if not clean.endswith((".md", ".json", ".yml", ".yaml", ".toml", ".ts", ".js", ".py", ".sh")):
+        else:
+            if not clean.endswith((".md", ".json", ".yml", ".yaml", ".toml")):
                 continue
-        if not any(
-            run_git(repo, ["cat-file", "-e", f"{rev}:{clean}"], check=False).returncode == 0
-            for rev in active_revs
-        ):
+        if not any(path_exists_in_tree(repo, rev, clean) for rev in active_revs):
             stale.append(clean)
     return stale
 

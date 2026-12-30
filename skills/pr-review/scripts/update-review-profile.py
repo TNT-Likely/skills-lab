@@ -182,7 +182,8 @@ def parse_existing_profile(text: str) -> tuple[dict[str, object], str | None, li
 
 
 def path_exists_on_ref(repo: Path, ref_rev: str, clean_path: str) -> bool:
-    return run_git(repo, ["cat-file", "-e", f"{ref_rev}:{clean_path}"]).returncode == 0
+    proc = run_git(repo, ["ls-tree", ref_rev, "--", clean_path])
+    return proc.returncode == 0 and bool(proc.stdout.strip())
 
 
 def prune_stale_gotchas(repo: Path, ref_revs: list[str], gotchas: list[str]) -> tuple[list[str], list[str]]:
